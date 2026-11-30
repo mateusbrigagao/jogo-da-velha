@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jogo da Velha</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topo">
+      <h1>Jogo da Velha</h1>
+      <p>Dois jogadores, um tabuleiro. O Jogador X começa.</p>
+    </header>
+
+    <section class="placar" aria-label="Placar da sessão">
+      <div class="cartao cartao-x">
+        <span class="rotulo">Vitórias X</span>
+        <strong id="placar-x">0</strong>
+      </div>
+      <div class="cartao cartao-empate">
+        <span class="rotulo">Empates</span>
+        <strong id="placar-empates">0</strong>
+      </div>
+      <div class="cartao cartao-o">
+        <span class="rotulo">Vitórias O</span>
+        <strong id="placar-o">0</strong>
+      </div>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <div id="tabuleiro" class="tabuleiro" role="group" aria-label="Tabuleiro do jogo da velha"></div>
+
+    <div class="acoes">
+      <button type="button" id="btn-nova" class="botao botao-principal">Nova partida</button>
+      <button type="button" id="btn-zerar" class="botao">Zerar placar</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

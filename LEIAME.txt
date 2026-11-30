@@ -1,0 +1,77 @@
+JOGO DA VELHA - REQUISITOS E SOLUCAO MVC
+=========================================
+
+COMO EXECUTAR
+-------------
+1. Extraia o ZIP em qualquer pasta.
+2. Abra o arquivo index.html em um navegador (Chrome, Firefox, Edge ou Safari).
+Nao precisa de servidor, internet ou instalacao. Os tres arquivos devem ficar
+na mesma pasta: index.html, styles.css e app.js.
+
+
+ARQUIVOS
+--------
+index.html  Estrutura da pagina (HTML5 semantico).
+styles.css  Visual, responsividade (360px, 768px e desktop) e foco por teclado.
+app.js      Logica do jogo, dividida em GameModel, GameView e GameController.
+
+
+ARQUITETURA MVC
+---------------
+GameModel       Guarda o tabuleiro, o jogador da vez, o placar e as regras
+                (jogada valida, 8 trincas, empate, bloqueio apos o fim).
+                Nao conhece o DOM.
+GameView        Cria as casas como <button>, desenha o estado na tela, atualiza
+                placar, status (role="status", aria-live="polite") e aria-label
+                de cada casa. Nao usa innerHTML nem eval.
+GameController  Recebe cliques e botoes, chama o Model e manda a View redesenhar.
+
+
+REQUISITOS FUNCIONAIS
+---------------------
+RF01  Tabuleiro 3x3 com 9 casas.
+RF02  Registra X ou O na casa vazia escolhida.
+RF03  Alterna o jogador apos cada jogada valida.
+RF04  Recusa casa ocupada, avisa (visual e sonoro) e nao troca o turno.
+RF05  Verifica as 8 combinacoes de vitoria e o empate.
+RF06  Botao "Nova partida": limpa as casas, X comeca, placar mantido.
+RF07  Placar de vitorias de X, vitorias de O e empates.
+RF08  Botao "Zerar placar" com confirmacao antes de apagar.
+
+
+REQUISITOS NAO FUNCIONAIS
+-------------------------
+RNF01  Responsivo, sem rolagem horizontal a partir de 360px (Grid e Flexbox).
+RNF02  JavaScript ES2020 e CSS3 puros, sem bibliotecas.
+RNF03  Processamento sincrono no cliente, resposta imediata.
+RNF04  Cores e tipografia distintas para X e O, faixa de status da vez.
+RNF05  Casas em <button>, aria-label dinamico, contraste AA, teclado completo.
+RNF06  Codigo separado em Model, View e Controller.
+RNF07  Funciona 100% offline, sem requisicoes externas.
+
+
+REGRAS DE NEGOCIO
+-----------------
+RN01  X sempre inicia cada partida.
+RN02  Cada casa aceita uma unica marcacao por rodada.
+RN03  Vence quem completar 3 casas em linha, coluna ou diagonal.
+RN04  Apos vitoria ou empate o tabuleiro fica bloqueado ate "Nova partida".
+RN05  Nove casas preenchidas sem trinca resultam em empate.
+RN06  "Nova partida" nao altera o placar.
+RN07  "Zerar placar" exige confirmacao.
+
+
+CASOS DE TESTE
+--------------
+CT01  Vitoria por linha: X em 0,1,2 com O em 3,4. Esperado: X vence, 3 casas em
+      verde, placar de X +1.
+CT02  Vitoria por coluna: O em 1,4,7 com X em 0,2,5. Esperado: O vence.
+CT03  Vitoria por diagonal: X em 0,4,8 com O em 1,2. Esperado: X vence.
+CT04  Empate: X em 0,1,5,6,8 e O em 2,3,4,7. Esperado: "Partida empatada!" e
+      empates +1.
+CT05  Clicar em casa ocupada: jogada recusada, alerta, turno mantido.
+CT06  Clicar apos o fim da partida: nada e marcado.
+CT07  Nova partida: tabuleiro limpo, X comeca, placar intacto.
+CT08  Zerar placar: confirmar na janela e ver tudo voltar a 0.
+CT09  Teclado: Tab para navegar, Enter ou Espaco para marcar.
+CT10  Redimensionar de 360px a 1440px sem quebra de layout.
